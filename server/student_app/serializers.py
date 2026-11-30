@@ -9,6 +9,22 @@ class StudentSerializer(serializers.ModelSerializer):
         fields = ["name", "student_email", "locker_number"]
 
 
+class StudentWriteSerializer(serializers.ModelSerializer):
+    """Creates and updates a student's own fields. Subjects are managed through
+    their own route, so a new student always starts with no subjects."""
+
+    class Meta:
+        model = Student
+        fields = [
+            "name",
+            "student_email",
+            "personal_email",
+            "locker_number",
+            "locker_combination",
+            "good_student",
+        ]
+
+
 class StudentAllSerializer(serializers.ModelSerializer):
     subjects = SubjectSerializer(many=True)
 
@@ -24,6 +40,3 @@ class StudentAllSerializer(serializers.ModelSerializer):
             "good_student",
             "subjects",
         ]
-
-        # def get_subjects(self, obj):
-        #     return SubjectSerializer(obj.students.all(), many=True).data
