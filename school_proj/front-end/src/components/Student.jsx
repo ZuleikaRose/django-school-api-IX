@@ -13,17 +13,13 @@ export const Student = ({ student }) => {
       </li>
       <li>
         <p>
-          {student.name}
-          {student.good_student ? (
-            <>is a good student</>
-          ) : (
-            <>is a bad student</>
-          )}
+          {student.name}{" "}
+          {student.good_student ? <>is a good student</> : <>is a bad student</>}
         </p>
       </li>
       <h5>Subjects</h5>
       {student.subjects.map((subject) => (
-        <Subject subject={subject} />
+        <Subject key={subject.subject_name} subject={subject} />
       ))}
     </ul>
   );

@@ -26,6 +26,22 @@ Create CRUD capabilities for all 3 models within our School API.
   - Update the name or professor of a Subject
   - Delete a Subject
 
+## API Routes
+
+All routes live under `http://localhost:8000/api/v1/` and take JSON bodies.
+
+| Method | Route | What it does |
+| ------ | ----- | ------------ |
+| GET / POST | `students/` | List students / create one (`name`, `student_email`, `personal_email`; other fields get their defaults, no subjects) |
+| GET / PUT / DELETE | `students/<id>/` | Read / update any or all fields / delete a student (and their grades) |
+| POST / DELETE | `students/<id>/subjects/` | Add / drop a subject, body `{"subject_name": "Python"}` |
+| GET / POST | `subjects/` | List subjects / create one (`subject_name`, `professor`) |
+| GET / PUT / DELETE | `subjects/<name>/` | Read / update `subject_name` or `professor` / delete a subject (and its grades) |
+| GET / POST | `grades/` | List grades (filter with `?student=<id>` or `?subject=<id>`) / create one from `student` plus `a_subject` (id) or `subject_name`; always starts at 100.00 |
+| GET / PUT / DELETE | `grades/<id>/` | Read / update the numeric `grade` / delete a grade |
+
+The React app (`school_proj/front-end`) uses all of these from the Students and Subjects pages. Its tests run with `npm test` (Jest).
+
 ## Running with Docker Compose
 
 This project runs as two containers, **Django** (`server/`) and **PostgreSQL** (`db/`), started together with Docker Compose. Run every command below from the root of this repository (where `docker-compose.yml` lives).

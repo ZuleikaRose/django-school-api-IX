@@ -11,6 +11,9 @@ module.exports = {
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   settings: { react: { version: '18.2' } },
   plugins: ['react-refresh'],
+  overrides: [
+    { files: ['src/__tests__/**'], env: { jest: true }, parserOptions: { ecmaVersion: 2022 } },
+  ],
   rules: {
     'react-refresh/only-export-components': [
       'warn',

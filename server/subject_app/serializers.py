@@ -14,5 +14,7 @@ class SubjectSerializer(serializers.ModelSerializer):
     
     def get_grade_average(self, obj):
         grades = obj.grades.all()
+        if not grades:
+            # A new subject has no grades yet; avoid dividing by zero.
+            return None
         return round(sum([x.grade for x in grades])/len(grades),2)
-
